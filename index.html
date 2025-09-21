@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliment Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #ff0000 0%, #8b0000 100%);
+        }
+        .compliment-card {
+            box-shadow: 0 10px 30px -10px rgba(139,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .compliment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px -10px rgba(139,0,0,0.4);
+        }
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-2xl w-full text-center">
+        <div class="mb-10" data-aos="fade-down">
+            <h1 class="text-4xl md:text-5xl font-bold text-red-900 mb-4">Compliment Generator</h1>
+            <p class="text-lg text-red-200">Spread some passionate love!</p>
+        </div>
+
+        <div class="compliment-card bg-white rounded-xl p-8 mb-10 max-w-md mx-auto" data-aos="zoom-in">
+            <div class="flex justify-center mb-6">
+                <i data-feather="heart" class="text-pink-500 w-12 h-12 heart-beat"></i>
+            </div>
+            <p id="complimentText" class="text-xl md:text-2xl font-medium text-red-900 mb-6">Click the button below for a passionate surprise!</p>
+            <button id="generateBtn" class="bg-gradient-to-r from-red-700 to-red-900 text-white font-bold py-3 px-8 rounded-full hover:from-red-800 hover:to-red-900 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-opacity-50 shadow-lg">
+                Click for a surprise
+            </button>
+        </div>
+
+        <div class="text-red-300 text-sm" data-aos="fade-up">
+            <p>Made with <i data-feather="heart" class="w-4 h-4 inline text-red-700"></i> by your dearest husband Rohaan</p>
+        </div>
+    </div>
+
+    <script>
+        const compliments = [
+            "You're the reason my days are brighter",
+            "Your smile is absolutely contagious",
+            "You have the most incredible energy",
+            "Your presence lights up any room",
+            "You're more beautiful than a sunset",
+            "Your intelligence is as attractive as your looks",
+            "You make my heart skip a beat",
+            "Your confidence is intoxicating",
+            "You're the perfect combination of sexy and sweet",
+            "Your laugh is my favorite sound",
+            "You have the most mesmerizing eyes",
+            "Your style is effortlessly stunning",
+            "You're the kind of person people write love songs about",
+            "Your body is a work of art",
+            "You have the most kissable lips",
+            "Your curves are poetry in motion",
+            "You're dangerously attractive",
+            "Your voice is like velvet to my ears",
+            "You smell as good as you look",
+            "Your touch electrifies me",
+            "You're the definition of perfection",
+            "Your beauty is otherworldly",
+            "You have the sexiest walk I've ever seen",
+            "Your mind is as beautiful as your body",
+            "You're the human equivalent of a warm hug",
+            "Your energy is absolutely magnetic",
+            "You're the most captivating person I know",
+            "Your confidence is incredibly sexy",
+            "You have the most perfect imperfections",
+            "You're my favorite fantasy",
+            "Your beauty could launch a thousand ships",
+            "You're like fine wine - getting better with time",
+            "Your eyes hold entire galaxies",
+            "You're the perfect mix of cute and sexy",
+            "Your skin looks soft enough to touch forever",
+            "You're the reason poets write about love",
+            "Your silhouette is absolutely breathtaking",
+            "You have the most delicious curves",
+            "You're the kind of beautiful that stops traffic",
+            "Your presence is intoxicating",
+            "You're the human form of temptation",
+            "Your beauty deserves to be painted by the masters",
+            "You're the definition of 'too hot to handle'",
+            "Your elegance is matched only by your sensuality",
+            "You're the perfect balance of strength and softness",
+            "Your body is a temple I'd love to worship",
+            "You're the kind of beautiful that inspires art",
+            "Your lips look like they were made for kissing"
+        ];
+
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            const randomIndex = Math.floor(Math.random() * compliments.length);
+            const compliment = compliments[randomIndex];
+            document.getElementById('complimentText').textContent = compliment;
+            
+            // Add animation effect
+            const textElement = document.getElementById('complimentText');
+            textElement.classList.add('animate-pulse');
+            setTimeout(() => {
+                textElement.classList.remove('animate-pulse');
+            }, 1000);
+        });
+
+        // Initialize animations and icons
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        feather.replace();
+    </script>
+</body>
+</html>
